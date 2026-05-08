@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математически Тест - 5. клас</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .math-text { font-family: 'Georgia', serif; font-style: italic; font-weight: bold; color: #4338ca; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 text-center">
+            <h1 class="text-3xl font-bold text-indigo-600 mb-2">Математически Тренажор - 5. клас</h1>
+            <p class="text-slate-500 italic">Разлагане на прости множители, <span class="math-text">НОД</span> и <span class="math-text">НОК</span></p>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <h2 class="text-xl font-semibold">Въведете Вашето име</h2>
+                </div>
+                <input type="text" id="student-name" placeholder="Име и фамилия..." class="w-full p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+
+            <!-- Rules -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+                    <h2 class="text-xl font-semibold">Важни правила</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                        <h3 class="font-bold text-indigo-700 mb-2">Прости и съставни числа</h3>
+                        <p class="text-sm leading-relaxed">Просто число има точно два различни делителя – <span class="math-text">1</span> и самото себе си. Съставното има повече от два. Числото <span class="math-text">1</span> не е нито просто, нито съставно.</p>
+                    </div>
+                    <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                        <h3 class="font-bold text-indigo-700 mb-2">Признак за делимост на <span class="math-text">2</span></h3>
+                        <p class="text-sm">Числото се дели на <span class="math-text">2</span>, ако последната му цифра е четна: <span class="math-text">0, 2, 4, 6</span> или <span class="math-text">8</span>.</p>
+                    </div>
+                    <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                        <h3 class="font-bold text-indigo-700 mb-2">Признак за делимост на <span class="math-text">3</span></h3>
+                        <p class="text-sm">Числото се дели на <span class="math-text">3</span>, ако сборът от цифрите му се дели на <span class="math-text">3</span>.</p>
+                    </div>
+                    <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                        <h3 class="font-bold text-indigo-700 mb-2">Признак за делимост на <span class="math-text">5</span></h3>
+                        <p class="text-sm">Числото се дели на <span class="math-text">5</span>, ако завършва на <span class="math-text">0</span> или <span class="math-text">5</span>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="startTest()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                Започни теста
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden space-y-6 pb-20">
+            <div class="bg-white sticky top-4 z-10 p-4 rounded-xl shadow-md border border-indigo-100 flex justify-between items-center">
+                <div>
+                    <span class="text-sm text-slate-500">Ученик:</span>
+                    <p id="display-name" class="font-bold text-indigo-600"></p>
+                </div>
+                <div id="score-display" class="hidden text-right">
+                    <span class="text-sm text-slate-500">Резултат:</span>
+                    <p id="final-score" class="font-black text-2xl text-emerald-600"></p>
+                </div>
+            </div>
+
+            <div id="questions-container" class="space-y-6"></div>
+
+            <button id="submit-btn" onclick="submitTest()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                Провери резултатите
+            </button>
+
+            <div id="result-actions" class="hidden flex flex-col md:flex-row gap-4">
+                <button onclick="location.reload()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                    Нов опит
+                </button>
+                <div class="flex-1 bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-center gap-3">
+                    <div id="grade-badge"></div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Оценка</p>
+                        <p id="grade-text" class="text-xl font-black"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { id: 1, text: "Разложете числото <span class='math-text'>28</span> на прости множители.", options: ["2 ⋅ 2 ⋅ 7", "2 ⋅ 14", "4 ⋅ 7", "2 ⋅ 2 ⋅ 2 ⋅ 7"], correct: "2 ⋅ 2 ⋅ 7" },
+            { id: 2, text: "Разложете числото <span class='math-text'>50</span> на прости множители.", options: ["2 ⋅ 5 ⋅ 5", "5 ⋅ 10", "2 ⋅ 2 ⋅ 5 ⋅ 5", "2 ⋅ 25"], correct: "2 ⋅ 5 ⋅ 5" },
+            { id: 3, text: "Разложете числото <span class='math-text'>42</span> на прости множители.", options: ["2 ⋅ 3 ⋅ 7", "6 ⋅ 7", "2 ⋅ 2 ⋅ 3 ⋅ 7", "3 ⋅ 14"], correct: "2 ⋅ 3 ⋅ 7" },
+            { id: 4, text: "Разложете числото <span class='math-text'>120</span> на прости множители.", options: ["2³ ⋅ 3 ⋅ 5", "10 ⋅ 12", "2² ⋅ 3 ⋅ 5²", "2 ⋅ 3 ⋅ 4 ⋅ 5"], correct: "2³ ⋅ 3 ⋅ 5" },
+            { id: 5, text: "Разложете числото <span class='math-text'>108</span> на прости множители.", options: ["2² ⋅ 3³", "2 ⋅ 3³", "2² ⋅ 3²", "4 ⋅ 27"], correct: "2² ⋅ 3³" },
+            { id: 6, text: "Кое от изброените числа е просто?", options: ["21", "27", "31", "33"], correct: "31" },
+            { id: 7, text: "Кое от изброените числа е съставно?", options: ["13", "17", "19", "25"], correct: "25" },
+            { id: 8, text: "Намерете <span class='math-text'>НОД(12; 30)</span>.", options: ["2", "3", "6", "12"], correct: "6" },
+            { id: 9, text: "Намерете <span class='math-text'>НОД(48; 72)</span>.", options: ["12", "24", "48", "6"], correct: "24" },
+            { id: 10, text: "Намерете <span class='math-text'>НОД(25; 40)</span>.", options: ["5", "10", "2", "25"], correct: "5" },
+            { id: 11, text: "Намерете <span class='math-text'>НОД(15; 20; 35)</span>.", options: ["3", "5", "10", "15"], correct: "5" },
+            { id: 12, text: "Намерете <span class='math-text'>НОК(8; 12)</span>.", options: ["24", "16", "48", "8"], correct: "24" },
+            { id: 13, text: "Намерете <span class='math-text'>НОК(15; 20)</span>.", options: ["30", "40", "60", "120"], correct: "60" },
+            { id: 14, text: "Намерете <span class='math-text'>НОК(9; 15)</span>.", options: ["30", "45", "90", "15"], correct: "45" },
+            { id: 15, text: "Кое число е общо кратно на <span class='math-text'>12</span> и <span class='math-text'>18</span>?", options: ["24", "30", "36", "48"], correct: "36" },
+            { id: 16, text: "Намерете <span class='math-text'>НОК(3; 4; 5)</span>.", options: ["12", "15", "20", "60"], correct: "60" },
+            { id: 17, text: "Кое от числата се дели на <span class='math-text'>3</span>?", options: ["121", "234", "451", "560"], correct: "234" },
+            { id: 18, text: "Кое число се дели и на <span class='math-text'>2</span>, и на <span class='math-text'>5</span>?", options: ["102", "205", "310", "404"], correct: "310" },
+            { id: 19, text: "Намерете <span class='math-text'>x</span>, ако <span class='math-text'>x : НОК(10; 15) = НОД(20; 30)</span>.", options: ["150", "300", "60", "200"], correct: "300" },
+            { id: 20, text: "Най-голямото двуцифрено число, кратно на <span class='math-text'>4</span> и <span class='math-text'>10</span>, е:", options: ["40", "80", "90", "100"], correct: "80" }
+        ];
+
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function startTest() {
+            const name = document.getElementById('student-name').value;
+            if (!name.trim()) {
+                alert('Моля, въведете Вашето име!');
+                return;
+            }
+            document.getElementById('display-name').innerText = name;
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = questions.map((q, idx) => `
+                <div id="q-card-${q.id}" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 transition-all">
+                    <div class="flex gap-4 mb-4">
+                        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                            ${idx + 1}
+                        </span>
+                        <div class="text-lg font-medium pt-0.5">${q.text}</div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-3 ml-12">
+                        ${q.options.map(opt => `
+                            <button onclick="selectOption(${q.id}, '${opt}')" id="btn-${q.id}-${opt}" class="opt-btn p-3 text-left rounded-xl border border-slate-200 hover:border-indigo-300 transition-all">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${q.id}" class="hidden mt-4 ml-12 p-3 bg-white/50 rounded-lg text-sm italic flex items-start gap-2"></div>
+                </div>
+            `).join('');
+        }
+
+        function selectOption(qId, option) {
+            if (isSubmitted) return;
+            userAnswers[qId] = option;
+            
+            // Reset colors for this question
+            const qObj = questions.find(q => q.id === qId);
+            qObj.options.forEach(opt => {
+                document.getElementById(`btn-${qId}-${opt}`).className = 'opt-btn p-3 text-left rounded-xl border border-slate-200 hover:border-indigo-300 transition-all';
+            });
+            
+            // Highlight selected
+            document.getElementById(`btn-${qId}-${option}`).className = 'opt-btn p-3 text-left rounded-xl border border-indigo-500 bg-indigo-500 text-white transition-all shadow-md';
+        }
+
+        function submitTest() {
+            if (Object.keys(userAnswers).length < questions.length) {
+                if (!confirm("Не сте отговорили на всички въпроси. Продължавате ли?")) return;
+            }
+
+            isSubmitted = true;
+            let score = 0;
+
+            questions.forEach(q => {
+                const card = document.getElementById(`q-card-${q.id}`);
+                const feedback = document.getElementById(`feedback-${q.id}`);
+                const isCorrect = userAnswers[q.id] === q.correct;
+
+                if (isCorrect) score++;
+
+                card.classList.add(isCorrect ? 'border-emerald-200' : 'border-rose-200');
+                card.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50');
+
+                // Color final choices
+                q.options.forEach(opt => {
+                    const btn = document.getElementById(`btn-${q.id}-${opt}`);
+                    if (opt === q.correct) {
+                        btn.className = 'p-3 text-left rounded-xl border-transparent bg-emerald-500 text-white shadow-md flex justify-between items-center';
+                        btn.innerHTML += `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+                    } else if (userAnswers[q.id] === opt) {
+                        btn.className = 'p-3 text-left rounded-xl border-transparent bg-rose-500 text-white shadow-md flex justify-between items-center';
+                        btn.innerHTML += `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+                    } else {
+                        btn.className = 'p-3 text-left rounded-xl border border-slate-200 opacity-50 cursor-default';
+                    }
+                });
+
+                feedback.classList.remove('hidden');
+                feedback.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 text-indigo-500"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> <span>${isCorrect ? 'Браво! Верен отговор.' : `Грешка. Верният отговор е <span class="math-text">${q.correct}</span>.`}</span>`;
+            });
+
+            // UI Changes
+            document.getElementById('score-display').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('result-actions').classList.remove('hidden');
+            
+            // Grade calculation
+            const gradeText = document.getElementById('grade-text');
+            if (score >= 18) gradeText.innerText = 'Отличен (6)';
+            else if (score >= 15) gradeText.innerText = 'Много добър (5)';
+            else if (score >= 12) gradeText.innerText = 'Добър (4)';
+            else if (score >= 9) gradeText.innerText = 'Среден (3)';
+            else gradeText.innerText = 'Слаб (2)';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
